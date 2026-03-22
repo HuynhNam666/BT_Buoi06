@@ -1,0 +1,22 @@
+﻿@model BT_Buoi06.Models.Product
+
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<h2>Xóa sản phẩm</h2>
+
+<div class="alert alert-danger">
+    Bạn có chắc muốn xóa sản phẩm <strong>@Model.Name</strong> không?
+</div>
+
+<div class="mb-3">
+    <p><strong>Giá:</strong> @Model.Price</p>
+    <p><strong>Chủ đề:</strong> @Model.Category?.Name</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

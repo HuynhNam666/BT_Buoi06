@@ -1,0 +1,14 @@
+﻿@model BT_Buoi06.Models.Category
+
+<h2>Xóa chủ đề</h2>
+
+<div class="alert alert-danger">
+    Bạn có chắc muốn xóa chủ đề <strong>@Model.Name</strong> không?
+    Tất cả sản phẩm thuộc chủ đề này cũng sẽ bị xóa.
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

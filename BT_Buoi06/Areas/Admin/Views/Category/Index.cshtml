@@ -1,0 +1,36 @@
+﻿@model IEnumerable<BT_Buoi06.Models.Category>
+
+@{
+    ViewData["Title"] = "Quản lý chủ đề";
+}
+
+<h2>Quản lý chủ đề</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Thêm chủ đề</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Tên chủ đề</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>
+                    <div class="d-flex gap-2">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Xóa</a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
