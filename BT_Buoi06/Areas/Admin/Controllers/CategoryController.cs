@@ -1,7 +1,7 @@
-﻿using BT_Buoi06.Models;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using BT_Buoi06.Models;
 
 namespace BT_Buoi06.Areas.Admin.Controllers
 {
@@ -27,14 +27,17 @@ namespace BT_Buoi06.Areas.Admin.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Category category)
         {
             if (ModelState.IsValid)
             {
                 _context.Categories.Add(category);
                 await _context.SaveChangesAsync();
+                TempData["success"] = "Thêm chủ đề thành công";
                 return RedirectToAction(nameof(Index));
             }
+
             return View(category);
         }
 
@@ -42,18 +45,22 @@ namespace BT_Buoi06.Areas.Admin.Controllers
         {
             var category = await _context.Categories.FindAsync(id);
             if (category == null) return NotFound();
+
             return View(category);
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Category category)
         {
             if (ModelState.IsValid)
             {
                 _context.Categories.Update(category);
                 await _context.SaveChangesAsync();
+                TempData["success"] = "Cập nhật chủ đề thành công";
                 return RedirectToAction(nameof(Index));
             }
+
             return View(category);
         }
 
@@ -69,6 +76,7 @@ namespace BT_Buoi06.Areas.Admin.Controllers
         }
 
         [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var category = await _context.Categories.FindAsync(id);
@@ -76,7 +84,7 @@ namespace BT_Buoi06.Areas.Admin.Controllers
 
             _context.Categories.Remove(category);
             await _context.SaveChangesAsync();
-
+            TempData["success"] = "Xóa chủ đề thành công";
             return RedirectToAction(nameof(Index));
         }
     }
